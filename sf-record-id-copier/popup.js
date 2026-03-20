@@ -47,7 +47,8 @@ function render(state) {
         <div class="label">Record ID</div>
         <div class="record-id">${state.recordId}</div>
       </div>
-      <button class="copy-btn" id="copyBtn">Copy to Clipboard</button>
+      <button class="copy-btn" id="copyBtn">Copy ID</button>
+      <button class="copy-btn" id="copyUrlBtn" style="margin-top:8px; background:#032D60;">Copy URL</button>
     `;
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
@@ -59,6 +60,22 @@ function render(state) {
         setTimeout(() => {
           btn.textContent = 'Copy to Clipboard';
           btn.className = 'copy-btn';
+        }, 1500);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    });
+    document.getElementById('copyUrlBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(state.url);
+        const btn = document.getElementById('copyUrlBtn');
+        btn.textContent = 'Copied!';
+        btn.className = 'copied';
+        setTimeout(() => {
+          btn.textContent = 'Copy URL';
+          btn.className = 'copy-btn';
+          btn.style.marginTop = '8px';
+          btn.style.background = '#032D60';
         }, 1500);
       } catch (err) {
         console.error('Copy failed:', err);
@@ -84,7 +101,7 @@ async function main() {
       return;
     }
 
-    render({ type: 'found', recordId });
+    render({ type: 'found', recordId, url });
   } catch (err) {
     console.error('Error:', err);
     render({ type: 'not-sf' });
