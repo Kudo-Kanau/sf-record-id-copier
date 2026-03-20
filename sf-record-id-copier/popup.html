@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #181818;
+      padding: 16px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #032D60;
+    }
+
+    .status {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .status.sf {
+      background: #EEF4FF;
+      border: 1px solid #D8E6FE;
+    }
+
+    .status.not-sf {
+      background: #FFF4E5;
+      border: 1px solid #FFE0B2;
+      color: #663C00;
+    }
+
+    .record-id {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 15px;
+      font-weight: 600;
+      color: #0176D3;
+      letter-spacing: 0.5px;
+      word-break: break-all;
+    }
+
+    .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #706E6B;
+      margin-bottom: 4px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button.copy-btn {
+      background: #0176D3;
+      color: #fff;
+    }
+
+    button.copy-btn:hover {
+      background: #014486;
+    }
+
+    button.copied {
+      background: #2E844A;
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11px;
+      color: #B0ADAB;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>SF Record ID Copier</h1>
+  </div>
+
+  <div id="content">
+    <!-- popup.js がここを書き換える -->
+    <div class="status not-sf">Checking...</div>
+  </div>
+
+  <div class="footer">v1.0.0</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
